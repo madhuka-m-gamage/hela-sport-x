@@ -399,6 +399,8 @@ export default function JavelinGame({
   const runAtThrow = useRef(0);
   const angleRef = useRef(25);
   const powerRef = useRef(0);
+  // set by the sync effect below, once `release` exists
+  const releaseRef = useRef<(p: number) => void>(() => {});
   const phaseOffsets = useRef({ p: 0, a: 0 });
   const [sweet, setSweet] = useState(false);
   const flightRaf = useRef<number | null>(null);
@@ -1084,7 +1086,6 @@ export default function JavelinGame({
   const classicRef = useRef(classicTap);
   const oneTapRef = useRef(oneTap);
   const letGoRef = useRef(letGo);
-  const releaseRef = useRef(release);
   const controlsRef = useRef(controls);
   useEffect(() => {
     actionRef.current = action;
@@ -1271,6 +1272,8 @@ export default function JavelinGame({
             type="button"
             aria-pressed={mode === m}
             disabled={(phase !== "ready" && phase !== "landed") || (m === "daily" && !cfg)}
+            // chooseMode touches refs only when clicked; the rule misreads it inside map()
+            // eslint-disable-next-line react-hooks/refs
             onClick={() => chooseMode(m)}
             className={`rounded-full px-3.5 py-2 text-sm font-extrabold transition ${mode === m ? "bg-[#FF8A36] text-[#101B2D]" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#101B2D]"}`}
           >

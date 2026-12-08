@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { stillOn, sriLankaToday, type HomeSlide } from "../data/home-content";
 import SportArt from "./sport-art";
 
@@ -14,16 +14,15 @@ const tones = {
 /** A slide plus the web address of its photo (null = use the drawing). */
 export type SlideWithPhoto = HomeSlide & { photoUrl: string | null };
 
+const subscribeNever = () => () => {};
+
 /* Sliding story banner: changes every 6 seconds, pauses on hover.
  * Update 22: pictures on every slide, and past events hide themselves. */
 export default function HomeSlider({ slides: allSlides }: { slides: SlideWithPhoto[] }) {
   const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [today, setToday] = useState<string | null>(null);
-
-  useEffect(() => {
-    setToday(sriLankaToday());
-  }, []);
+  // null on the server, so past events are hidden only in the browser
+  const today = useSyncExternalStore(subscribeNever, sriLankaToday, () => null);
 
   const slides = today ? allSlides.filter((s) => stillOn(s.until, today)) : allSlides;
   const count = slides.length;

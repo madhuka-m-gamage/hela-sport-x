@@ -176,7 +176,7 @@ export default function LongJumpGame({ room }: { room?: JumpRoomPlay } = {}) {
         return next;
       });
     },
-    [friends, store, lv],
+    [friends, store, lv, setLevelResult],
   );
   const recordRef = useRef(record);
   useEffect(() => {

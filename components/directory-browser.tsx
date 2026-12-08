@@ -164,9 +164,13 @@ export default function DirectoryBrowser({
   }, [sheet]);
   // Update 37: list or map view (?view=map opens the map).
   const [view, setView] = useState<"list" | "map">(searchParams.get("view") === "map" ? "map" : "list");
-  useEffect(() => {
+  // A changed filter starts the list from the first page again
+  const filterKey = JSON.stringify([search, selectedSport, selectedCategory, selectedSubcategory, selectedKind, selectedProvince, selectedDistrict, selectedAudience, onlyContact, onlyClaimed, onlyVerified, sortBy]);
+  const [limitFilterKey, setLimitFilterKey] = useState(filterKey);
+  if (limitFilterKey !== filterKey) {
+    setLimitFilterKey(filterKey);
     setLimit(PAGE_SIZE);
-  }, [search, selectedSport, selectedCategory, selectedSubcategory, selectedKind, selectedProvince, selectedDistrict, selectedAudience, onlyContact, onlyClaimed, onlyVerified, sortBy]);
+  }
 
   const filteredProfiles = discoverDirectoryProfiles(profiles, {
     query: search,

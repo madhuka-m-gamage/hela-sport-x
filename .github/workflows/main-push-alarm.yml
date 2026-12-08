@@ -1,0 +1,21 @@
+name: main push alarm
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  alarm:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if ! printf '%s\n' "$MESSAGE" | head -n1 | grep -Eq "^Merge pull request #[0-9]+ from ${OWNER}/staging$"; then
+            echo "::error::main changed without a staging release merge. Pushed by ${ACTOR}, commit ${GITHUB_SHA}."
+            exit 1
+          fi
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}

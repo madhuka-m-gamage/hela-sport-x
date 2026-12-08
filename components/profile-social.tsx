@@ -106,7 +106,7 @@ export async function ProfilePosts({ listingId, slug }: { listingId: string | nu
       <ul className="mt-4 space-y-4">
         {posts.map((post) => {
           const photo = postPhotoUrl(post);
-          const upcoming = post.kind === "ACTIVITY" && post.starts_at && new Date(post.starts_at).getTime() > Date.now() - 2 * 3600000;
+          const upcoming = post.kind === "ACTIVITY" && post.starts_at && new Date(post.starts_at).getTime() > new Date().getTime() - 2 * 3600000;
           return (
             <li key={post.id} className="rounded-2xl border border-slate-200 p-4">
               {post.kind === "ACTIVITY" && (

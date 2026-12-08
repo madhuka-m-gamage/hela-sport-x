@@ -24,7 +24,8 @@ export default function TwoStepSetup() {
   }
 
   useEffect(() => {
-    load();
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   async function start() {

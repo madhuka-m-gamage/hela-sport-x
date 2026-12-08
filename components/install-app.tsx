@@ -28,7 +28,7 @@ export default function InstallApp({ showHelpLink = true }: { showHelpLink?: boo
 
     const ua = navigator.userAgent;
     const isIos = /iPhone|iPad|iPod/i.test(ua) || (ua.includes("Mac") && "ontouchend" in document);
-    setMode(isIos ? "ios" : "other");
+    const timer = setTimeout(() => setMode(isIos ? "ios" : "other"), 0);
 
     const onPrompt = (event: Event) => {
       event.preventDefault();
@@ -39,6 +39,7 @@ export default function InstallApp({ showHelpLink = true }: { showHelpLink?: boo
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
+      clearTimeout(timer);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
     };

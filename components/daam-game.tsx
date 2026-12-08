@@ -56,7 +56,6 @@ export default function DaamGame() {
   const [msg, setMsg] = useState("");
   const [started, setStarted] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
-  const [thinking, setThinking] = useState(false);
   const recorded = useRef(false);
 
   useEffect(() => {
@@ -86,13 +85,13 @@ export default function DaamGame() {
     [board, turn, quiet],
   );
 
+  const thinking = started && opp === "ai" && turn === "b" && !st.over;
+
   // Computer move
   useEffect(() => {
     if (!started || opp !== "ai" || turn !== "b" || st.over) return;
-    setThinking(true);
     const t = setTimeout(() => {
       const m = aiMove(board, level);
-      setThinking(false);
       if (m) play(m);
     }, 450);
     return () => clearTimeout(t);
@@ -107,9 +106,12 @@ export default function DaamGame() {
     else if (st.winner === "w") s.wins[level] += 1;
     else s.losses += 1;
     writeStats(s);
-    if (!st.draw && st.winner === "w") setLevelResult(lv.finish(count(board, "w").total));
-    const t = setTimeout(() => setStats(s), 0);
-    return () => clearTimeout(t);
+    const result = !st.draw && st.winner === "w" ? lv.finish(count(board, "w").total) : null;
+    // Not cleared on re-run: `recorded` already stops this happening twice
+    setTimeout(() => {
+      setStats(s);
+      if (result) setLevelResult(result);
+    }, 0);
   }, [started, st, opp, level, lv, board]);
 
   const newGame = (o: Opp = opp, l: Level = level) => {
@@ -122,7 +124,6 @@ export default function DaamGame() {
     setLastMove(null);
     setHistory([]);
     setMsg("");
-    setThinking(false);
     recorded.current = false;
     setLevelResult(null);
     setStarted(true);
