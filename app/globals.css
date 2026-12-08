@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+  /* Update 36: HELASPORTX brand colours */
+  --color-navy: #101B2D;
+  --color-navy-deep: #0B1422;
+  --color-navy-soft: #1A2840;
+  --color-brand-orange: #FF8A36;
+  --color-brand-green: #4ade80;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Update 37c: never let the page slide sideways on phones. "clip" (not
+   "hidden") keeps the sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Update 37c: hide the small triangle that iPhone Safari shows on menus
+   made with <details>/<summary>. */
+summary.list-none::-webkit-details-marker {
+  display: none;
+}
+summary.list-none {
+  list-style: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #86efac;
+  color: #052e25;
+}
+
+:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 3px;
+}
+
+/* Sinhala and Tamil text: use fonts that have these letters */
+:lang(si) {
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", var(--font-inter), sans-serif;
+  line-height: 1.9;
+}
+:lang(ta) {
+  font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", var(--font-inter), sans-serif;
+  line-height: 1.9;
+}
+
+/* Update 27: when printing (QR poster), show only the page itself. */
+@media print {
+  body > header,
+  body > footer,
+  body > nav,
+  body > div:not(main),
+  body > a {
+    display: none !important;
+  }
+  body {
+    padding: 0 !important;
+  }
+}
+
+/* Update 39: printing the fitness report shows only the report. */
+@media print {
+  body > header,
+  body > footer,
+  body > nav,
+  body > a[href="/contact"],
+  .print-hidden {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    padding-bottom: 0 !important;
+  }
+  #report {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #report li {
+    break-inside: avoid;
+  }
+}
+
+/* Update 53: Arena "Calm" setting (reduce motion): stops CSS animations and transitions. */
+html.arena-calm *,
+html.arena-calm *::before,
+html.arena-calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Update 64: no double-tap zoom inside games; tap pads never start a scroll. */
+.game-frame {
+  touch-action: manipulation;
+}
+.game-frame .game-tap {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Update 53: landscape game view (.game-frame from components/game-frame.tsx). */
+.game-hint {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 639px) {
+  .game-hint {
+    display: inline-flex;
+  }
+}
+.game-frame:fullscreen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: #0b1422;
+  overflow: hidden;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    background: #0b1422;
+    overflow: hidden;
+  }
+  .game-frame > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  /* The toolbar floats over the game so the game gets all the space. */
+  .game-frame .game-toolbar {
+    position: absolute;
+    /* Update 56a: top centre, so it no longer covers the score box in the right corner */
+    top: max(8px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    opacity: 0.85;
+  }
+  .game-frame .game-landscape-hide {
+    display: none !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-frame .game-stage {
+    aspect-ratio: auto !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 12px !important;
+  }
+  .game-frame .game-stage > svg {
+    width: 100%;
+    height: 100%;
+  }
+  .game-frame button {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  /* Update 64: tap pads stay big enough for thumbs when the phone is sideways */
+  .game-frame .game-pad {
+    padding-top: 1.1rem !important;
+    padding-bottom: 1.1rem !important;
+  }
+}
+.game-frame:fullscreen .game-stage {
+  aspect-ratio: auto !important;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.game-frame:fullscreen .game-stage > svg {
+  width: 100%;
+  height: 100%;
+}
+.game-frame:fullscreen > * {
+  margin-top: 0 !important;
+}
+.game-frame:fullscreen .game-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+
+/* Update 55: smooth touch play in every game (no zoom on double tap,
+   no text selection, no grey tap flash). */
+.game-frame {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: contain;
+}
+.game-frame button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Update 56a: with viewport-fit=cover, keep page content away from the iPhone
+   notch in landscape. These are 0 on phones without a notch and on computers. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Update 65: the game comes first on the page. Turn banners stay above it,
+   and the level / mode choices move under it. (Older browsers without :has
+   keep the old order.) */
+.select-none:has(> .game-frame) {
+  display: flex;
+  flex-direction: column;
+}
+.select-none:has(> .game-frame) > .game-turn {
+  order: -2;
+}
+.select-none:has(> .game-frame) > .game-frame {
+  order: -1;
+  margin-bottom: 0.75rem;
+}
+/* Update 65: while no go is running, the page can scroll from the tap pads too
+   (a scroll never starts the game; only a real tap does). */
+.game-frame:not([data-playing]) .game-tap {
+  touch-action: manipulation;
+}

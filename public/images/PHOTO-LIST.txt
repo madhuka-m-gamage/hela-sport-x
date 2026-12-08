@@ -1,0 +1,120 @@
+HELASPORTX - PHOTO LIST
+=================================
+
+Put the photos in THIS folder (public/images).
+Use exactly these file names. .jpg is best (.png and .webp also work).
+A missing photo is fine: that part of the page keeps its normal design.
+
+Where to get photos: unsplash.com or pexels.com (free to use).
+Download the "Medium" or "Large" size, not "Original" (smaller = faster site).
+
+Rules:
+- General photos only. Never use a photo to pretend it shows a real listed
+  organisation or venue.
+- Avoid clear faces of people, team logos, sponsor brands and kits.
+- Write where each photo came from below (good practice, and useful if anyone asks).
+
+
+HOME PAGE BANNER (wide, landscape)
+  hero.jpg                                         source:
+
+CATEGORY PHOTOS (landscape)
+  category-sports-activities.jpg                   source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+  category-places-facilities.jpg                   source: Meta AI (AI-generated, 27 Nov 2026)
+  category-people-professionals.jpg                source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+  category-organisations-academies.jpg             source: AI-generated illustration (owner, Update 46b, 1 Dec 2026)
+  category-health-performance.jpg                  source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+  category-events-opportunities.jpg                source: Meta AI (AI-generated, 27 Nov 2026)
+  category-business-commerce.jpg                   source: Meta AI (AI-generated, 27 Nov 2026)
+  category-media-technology-community.jpg          source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+
+SPORT PHOTOS (square or landscape)
+  sport-cricket.jpg                                source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+  sport-athletics.jpg                              source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+  sport-badminton.jpg                              source: Meta AI (AI-generated, 27 Nov 2026)
+  sport-hockey.jpg                                 source: Meta AI (AI-generated, 27 Nov 2026)
+  sport-boxing.jpg                                 source: Meta AI (AI-generated, 27 Nov 2026)
+  sport-cycling.jpg                                source: Meta AI (AI-generated, 27 Nov 2026)
+  sport-gymnastics.jpg                             source: Meta AI (AI-generated, 27 Nov 2026)
+  sport-basketball.jpg                             source: AI-generated illustration (owner, Update 46, 1 Dec 2026)
+
+
+HOME PAGE SLIDES (update 22, landscape, about 1200 x 800)
+Until you add these, each slide shows a drawn picture, so it never looks empty.
+General sport photos only. NOT a photo of the real event.
+  home-run.jpg        (road running, runners' feet or a road at sunrise)   source:
+  home-marathon.jpg   (city run, seaside road)                             source: Meta AI (AI-generated, 27 Nov 2026)
+  home-sailing.jpg    (small sailing dinghies on the sea)                  source:
+  home-rugby.jpg      (rugby ball on grass, goal posts)                    source:
+  home-cricket.jpg    (cricket ball, bat or stumps on a pitch)             source:
+  home-owners.jpg     (a gym, court or pool, no people)                    source:
+
+
+HOME PAGE BACKGROUND AND TILES (update 25, 27 Nov 2026)
+  home-hero.jpg        background behind the top of the home page   source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-coaches.jpg     (4:3)                                         source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-gyms.jpg                                                      source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-clubs.jpg                                                     source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-pools.jpg                                                     source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-courts.jpg                                                    source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-academies.jpg                                                 source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-physio.jpg                                                    source: Meta AI (AI-generated, 27 Nov 2026)
+  tile-shops.jpg                                                     source: Meta AI (AI-generated, 27 Nov 2026)
+
+
+DISTRICT PAGE PHOTOS (update 37, landscape, about 1600 x 900)
+Shown at the top of each district page and on the home page district cards.
+Until you add one, the page shows a general sport photo instead.
+Use real photos you are allowed to use: your own, Unsplash, Pexels, or
+Wikimedia Commons. For Wikimedia (and any photo that asks for credit), write
+the credit in data/photo-credits.ts so it shows on the page.
+No people's faces close up, no children, no logos.
+  district-colombo.jpg                  (Colombo skyline, Galle Face or Lotus Tower)        source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-gampaha.jpg                  (Negombo beach or lagoon)                           source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-kalutara.jpg                 (Kalutara bodhiya bridge or beach)                  source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-kandy.jpg                    (Kandy lake and Temple of the Tooth)                source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-matale.jpg                   (Sigiriya rock or Aluvihare)                        source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-nuwara-eliya.jpg             (tea hills or Gregory Lake)                         source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-galle.jpg                    (Galle Fort lighthouse or ramparts)                 source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-matara.jpg                   (Matara beach or Star Fort)                         source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-hambantota.jpg               (Yala or the coast)                                 source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-jaffna.jpg                   (Jaffna Fort or Nallur temple)                      source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-kilinochchi.jpg              (Iranamadu tank)                                    source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-mannar.jpg                   (Mannar baobab or bridge)                           source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-mullaitivu.jpg               (Mullaitivu beach)                                  source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-vavuniya.jpg                 (Vavuniya tank or town)                             source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-trincomalee.jpg              (Trincomalee bay or Fort Frederick)                 source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-batticaloa.jpg               (Batticaloa lagoon or lighthouse)                   source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-ampara.jpg                   (Arugam Bay)                                        source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-kurunegala.jpg               (Ethagala rock)                                     source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-puttalam.jpg                 (Kalpitiya lagoon)                                  source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-anuradhapura.jpg             (Ruwanwelisaya stupa)                               source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-polonnaruwa.jpg              (Gal Vihara or Parakrama Samudra)                   source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-badulla.jpg                  (Nine Arch Bridge, Ella)                            source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-monaragala.jpg               (Maligawila or Wellawaya hills)                     source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-ratnapura.jpg                (Adam's Peak or gem town)                           source: AI-generated illustration (29 Nov 2026), label cropped off
+  district-kegalle.jpg                  (Pinnawala or rubber hills)                         source: AI-generated illustration (29 Nov 2026), label cropped off
+
+UPDATE 46 (1 Dec 2026) - AI-generated illustrations supplied by the owner.
+Shown with the note "AI-generated illustration(s), not photographs".
+Downloaded web photos and pictures of real people were NOT used.
+  sport-football.jpg      sport-swimming.jpg      sport-volleyball.jpg
+  sport-rugby.jpg         tile-coaches.jpg        tile-pools.jpg
+  tile-physio.jpg         game-sprint.jpg         game-cricket.jpg
+  game-football.jpg       game-hurdles.jpg
+
+
+UPDATE 52 (4 December 2026): AI-generated illustrations made by the owner
+-------------------------------------------------------------------------
+Rules: no flags, no "SRI LANKA" text, no crests, no numbers, no logos.
+Small marks blurred and faint corner text cut off by Claude.
+  sport-cricket.jpg, sport-football.jpg, sport-basketball.jpg,
+  sport-swimming.jpg, sport-rugby.jpg, sport-athletics.jpg (long jump),
+  tile-pools.jpg, tile-physio.jpg, tile-coaches.jpg,
+  category-health-performance.jpg, category-people-professionals.jpg,
+  game-sprint.jpg, game-cricket.jpg,
+  game-longjump.jpg, game-basketball.jpg, game-rugby.jpg, game-pitch.jpg,
+  game-darts.jpg, game-daam.jpg, game-memory.jpg, game-reaction.jpg,
+  game-agility.jpg                                 source: AI-generated illustration (owner, Update 52, 4 Dec 2026)
+Still to do: game-hurdles.jpg and category-sports-activities.jpg (new picture without flags),
+(game-javelin.jpg added in Update 52b: made from text only by the owner, 4 Dec 2026)
