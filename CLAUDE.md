@@ -27,7 +27,7 @@ Env vars (`.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLI
 
 ## Hooks
 
-`.claude/hooks/` blocks pushes to `main`, edits to `.env*` files and edits to already committed migrations, and runs ESLint on each edited JS/TS file. The lint hook reports the whole file, including errors that were there before your edit.
+`.claude/hooks/` blocks pushes to `main`, edits to `.env*` files and edits to already committed migrations, and runs ESLint on each edited JS/TS file. The lint hook reports the whole file, including errors that were there before your edit. When a turn ends with uncommitted TypeScript changes, another hook type-checks the project.
 
 ## Architecture
 
