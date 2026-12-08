@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-HELASPORTX, a live sports directory and mini-game site for Sri Lanka (https://www.helasportx.lk). Next.js 16 App Router, React 19, Tailwind 4, Supabase, deployed on Vercel. The package is still named `sports-hub`, and older comments and SQL say "Sports Hub". `README.md` is the untouched `create-next-app` template.
+HELASPORTX, a live sports directory and mini-game site for Sri Lanka (https://www.helasportx.lk). Next.js 16 App Router, React 19, Tailwind 4, Supabase, deployed on Vercel. The package is still named `sports-hub`, and older comments and SQL say "Sports Hub". Branching and release rules are in `AGENTS.md` and `docs/WORKFLOW.md`.
 
 ## Commands
 
@@ -16,18 +16,21 @@ npm run dev                             # http://localhost:3000
 npm run build
 npm run lint
 npx eslint path/to/file.tsx             # one file
-npx next typegen && npx tsc --noEmit    # typegen first: LayoutProps etc. are generated
+npm run typecheck                       # typegen first: LayoutProps etc. are generated
+npm test                                # tests/*.test.ts
+node --experimental-strip-types --test tests/translate-url.test.ts   # one test file
+bash scripts/ci.sh                      # everything CI runs
 ```
 
 `scripts/export-seed-profiles-csv.mjs` currently fails its own status check on `SH001`, so `data/seed-profiles.csv` cannot be regenerated with it.
 
-There is no test suite and no CI. `npm run lint` already fails on untouched code (mostly `react-hooks/set-state-in-effect`), so lint the files you change rather than treating the full run as a gate.
+Tests use Node's runner without a bundler, so they can only import modules with no extensionless imports, and import them with the `.ts` ending.
 
-Env vars (`.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`. The app builds and runs with none of them, using built-in data.
+Env vars (`.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`. The app builds with none of them, but the home and profile pages crash at runtime without the two public Supabase ones. For local work without a database, set `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9` and any key to get the built-in data.
 
 ## Hooks
 
-`.claude/hooks/` blocks pushes to `main`, edits to `.env*` files and edits to already committed migrations, and runs ESLint on each edited JS/TS file. The lint hook reports the whole file, including errors that were there before your edit. When a turn ends with uncommitted TypeScript changes, another hook type-checks the project.
+`.claude/hooks/` blocks pushes to `main` and `staging`, edits to `.env*` files and edits to already committed migrations, and runs ESLint on each edited JS/TS file. When a turn ends with uncommitted TypeScript changes, another hook type-checks the project.
 
 ## Architecture
 

@@ -169,7 +169,7 @@ Page titles and descriptions, canonical addresses, sitemap, structured data on p
 
 ### 5.7 Operations and quality
 
-No automated tests, no CI, no error monitoring, no documented backup or recovery, and the database schema in the repository is incomplete.
+CI runs lint, type check, a small set of tests and the build. No error monitoring, no documented backup or recovery, and the database schema in the repository is incomplete.
 
 ## 6. Technology
 

@@ -47,9 +47,9 @@ function checkCommand(command) {
     if (
       args.includes("--all") ||
       args.includes("--mirror") ||
-      targets.some((target) => target === "main" || target === "master")
+      targets.some((target) => ["main", "master", "staging"].includes(target))
     ) {
-      block("Blocked: pushing to main. Push a branch and open a pull request.");
+      block("Blocked: pushing to a protected branch. Push your branch and open a pull request.");
     }
   }
 }

@@ -34,8 +34,8 @@ Use Firebase Authentication for sign-in and Firebase SQL Connect (PostgreSQL on 
 ## 2. Other items found while documenting
 
 - The privacy policy says the data protection law's main rules apply from 1 January 2027: check readiness before then.
-- Add CI with type check and build.
-- Fix the existing lint errors.
+- Widen the tests: database rules, server actions and pages are not covered.
+- Fix the five remaining lint warnings.
 - Fix `scripts/export-seed-profiles-csv.mjs`.
 - Remove the unused `website/` folder.
-- Replace the template `README.md`.
+- Stop the home and profile pages crashing when the Supabase variables are missing (`lib/posts.ts`).

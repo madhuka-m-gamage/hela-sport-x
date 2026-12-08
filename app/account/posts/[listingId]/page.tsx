@@ -74,7 +74,7 @@ async function Body({ params, searchParams }: Props) {
       ) : (
         <ul className="mt-3 space-y-3">
           {posts.map((post) => {
-            const expired = post.kind === "STORY" && post.expires_at && new Date(post.expires_at).getTime() < Date.now();
+            const expired = post.kind === "STORY" && post.expires_at && new Date(post.expires_at).getTime() < new Date().getTime();
             return (
               <li key={post.id} className="rounded-2xl border border-slate-200 bg-white p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">

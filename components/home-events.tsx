@@ -1,19 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { stillOn, sriLankaToday, type HomeEvent } from "../data/home-content";
 import SportArt from "./sport-art";
+
+const subscribeNever = () => () => {};
 
 /* Update 22: upcoming events with a small picture. Past events hide themselves.
    Update 46: on phones each event is a compact row (date box + name), so
    4 or 5 events fit on one screen. Bigger screens keep the picture cards. */
 export default function HomeEvents({ events, light = false }: { events: HomeEvent[]; light?: boolean }) {
-  const [today, setToday] = useState<string | null>(null);
-
-  useEffect(() => {
-    setToday(sriLankaToday());
-  }, []);
+  // null on the server, so past events are hidden only in the browser
+  const today = useSyncExternalStore(subscribeNever, sriLankaToday, () => null);
 
   const visible = today ? events.filter((e) => stillOn(e.until, today)) : events;
   if (visible.length === 0) return null;
