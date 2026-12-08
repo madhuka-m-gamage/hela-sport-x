@@ -62,7 +62,7 @@ export default function CareerRun() {
     setCoinsNow(c.coins);
     setSavedStars(c.stars[stageKey(stage.stage)] ?? 0);
     setSavedBest(c.bests[stageKey(stage.stage)] ?? 0);
-  }, [stage]);
+  }, [stage, setAthlete, setLockInfo, setCoinsNow, setSavedStars, setSavedBest]);
 
   // First load + new weather for the first attempt.
   useEffect(() => {
@@ -130,7 +130,7 @@ export default function CareerRun() {
         load();
       },
     }),
-    [stage, weather, wind, marks.length, load],
+    [stage, weather, wind, marks.length, load, setWind, setSummary, setWeather, setMarks],
   );
 
   if (!lockInfo || !athlete) return <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-200/60 sm:aspect-[16/7]" aria-label="Loading" />;

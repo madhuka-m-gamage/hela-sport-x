@@ -34,7 +34,7 @@ async function Body({ params }: Props) {
   ]);
 
   // Sri Lanka "today" (UTC+5:30), then the last 8 Mondays
-  const now = new Date(Date.now() + 5.5 * 3600 * 1000);
+  const now = new Date(new Date().getTime() + 5.5 * 3600 * 1000);
   const thisWeek = mondayOf(now);
   const weeks: string[] = [];
   for (let i = 7; i >= 0; i -= 1) {

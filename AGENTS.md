@@ -1,3 +1,23 @@
+# Agent rules
+
+Applies to every agent (Claude Code, Antigravity). Full process: [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+## Never
+
+- Push to `main` or `staging`.
+- Merge into `main` without the owner's approval.
+- Force-push any branch.
+- Change repository or ruleset settings unless the owner says so for that occasion.
+- Commit secrets or personal data. This repo is public; `.env.example` holds names only and personal documents go in the git-ignored `private/` folder.
+- Run a migration against the live database.
+
+## Always
+
+- Work in your own agent branch: Claude Code `staging-claude` (tasks `claude/<task>`), Antigravity `staging-antigravity` (tasks `antigravity/<task>`).
+- Update your agent branch from `staging` before starting, and cut a fresh worktree per task.
+- Run `bash scripts/ci.sh` before opening a PR.
+- Keep `PROJECT_STATUS.md` current.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
